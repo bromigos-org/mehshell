@@ -6,7 +6,9 @@ See the [bromigOS manual](https://github.com/bromigos-org/bromigOS/blob/main/man
 
 ## Prompt Example
 
-![Prompt styles](docs/screenshots/prompt_styles_screenshot.png)
+![The lean, classic and rainbow prompt styles, and rainbow after a failed command, on a made-up Go project](docs/screenshots/prompt_styles_screenshot.png)
+
+Drawn from `mehshell preview` by `tools/media/prompt_shot.py`; `python3 tools/media/media.py run --stale` draws it again after a change to how the prompt looks.
 
 ## ✨ Features
 

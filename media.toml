@@ -1,0 +1,31 @@
+# Every picture mehshell shows in its README: what makes it and what makes it stale.
+# tools/media/media.py reads this file (the same tool as bromigOS's: its docs/media.md explains
+# the format). Run `python3 tools/media/media.py run --stale` after changing how the prompt looks.
+format = 1
+repo = "mehshell"
+licence = "as the code (LICENSE); a picture of the program's own output"
+public = true
+store = false
+
+[coverage]
+paths = ["docs/screenshots/**"]
+
+[privacy]
+run = "python3 tools/media/privacy_check.py {files}"
+
+[jobs.prompt]
+# mehshell's own `preview`, in a pseudo-terminal, in a throwaway home with a made-up Go project;
+# drawn by headless Chrome in MesloLGS Nerd Font Mono (tools/media/prompt_shot.py).
+run = "go build -o {out}/mehshell . && python3 tools/media/prompt_shot.py {out}/prompt.png --bin {out}/mehshell"
+shell = true
+needs = ["go 1.26", "script (util-linux)", "google-chrome-stable or chromium", "MesloLGS Nerd Font Mono"]
+
+[[assets]]
+id = "prompt-styles"
+out = ["docs/screenshots/prompt_styles_screenshot.png"]
+shows = "The lean, classic and rainbow styles, and rainbow after a failed command, on a made-up Go project"
+shown_in = ["README.md"]
+how = "render"
+job = "prompt"
+pick = "prompt.png"
+sources = ["render.go", "segments.go", "layout.go", "ecosystem.go", "config.go", "commands.go", "git.go", "tools/media/prompt_shot.py"]
