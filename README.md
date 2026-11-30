@@ -114,6 +114,22 @@ console and desktop prompts have separate caches. You do not need to change your
 
 [Terminal support](docs/terminal-support.md) explains the behaviour and its tests.
 
+## ⌨️ Commands
+
+| Command | What it does |
+| ------- | ------------ |
+| `mehshell init zsh` | Print the zsh hooks for your `.zshrc` (see above). `zsh` is the only supported shell. |
+| `mehshell doctor [--json] [--timings]` | Show the terminal profile, config file state and effective settings. `--json` prints the report as JSON; `--timings` also measures the enabled local project and runtime segments in the current directory (no remote or credential probes). Both are off by default. |
+| `mehshell preview [--width N] [--style lean\|classic\|rainbow] [--plain] [--exit-code N]` | Print the prompt for the current directory without changing your shell or config. `--width` is 10 to 4096 columns (default `80`); `--style` tries a style without saving it (default: your configured style); `--plain` leaves out colour; `--exit-code` shows an example failed-command status, 0 to 255 (default `0`). Colour is also off when output is not a terminal, `NO_COLOR` is set or `TERM=dumb`. |
+| `mehshell config init` | Create the default config file. Fails if one already exists. |
+| `mehshell config path` | Print the config file path. |
+| `mehshell config set KEY VALUE` | Change one setting in place, keeping comments and symlinks. Accepted keys: `style` (`lean`, `classic`, `rainbow`), `brand` (`auto`, `bromigos`, `os`, `none`), and the booleans `icons`, `instant_prompt`, `transient_prompt`, `vi_mode` and every segment name listed under Configuration below (`true`, `false`, `yes`, `no`, `1`, `0`). Theme colours (`color_<N>`) are not accepted here; edit the file for those. |
+| `mehshell --version`, `-v` | Print the version. |
+| `mehshell --help`, `-h` | Print a one-line usage summary. |
+
+On bromigOS, `bromigos shell doctor`, `preview` and `configure` wrap these commands;
+see [A prompt for bromigOS](docs/bromigos-integration.md).
+
 ## 🛠️ Configuration
 
 Generate a default config file:
