@@ -1,0 +1,13 @@
+# Weekly pull requests for the Go toolchain and module line (go.mod) and the
+# actions the workflows use. Third-party actions in release.yml are pinned to
+# commits; Dependabot updates those pins and their version comments too.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

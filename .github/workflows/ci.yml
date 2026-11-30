@@ -6,8 +6,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - run: go build ./...
@@ -15,3 +15,14 @@ jobs:
       - name: Install zsh for isolated prompt-hook tests
         run: sudo apt-get update && sudo apt-get install -y zsh
       - run: go test -race ./...
+  # Releases ship macOS binaries (.goreleaser.yml), so build and vet them on
+  # macOS too. The full suite, with its zsh hook tests, runs on ubuntu above.
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go build ./...
+      - run: go vet ./...
