@@ -11,6 +11,8 @@ import (
 
 var Version = "dev"
 
+const usageLine = "mehshell: init zsh | doctor [--json] [--timings] | preview [--width N] [--style lean|classic|rainbow] | config init|path|set KEY VALUE | --version"
+
 func main() {
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
@@ -18,8 +20,8 @@ func main() {
 			os.Exit(runDoctor(os.Args[2:]))
 		case "preview":
 			os.Exit(runPreview(os.Args[2:]))
-		case "--help", "-h":
-			fmt.Println("mehshell: init zsh | doctor [--json] [--timings] | preview [--width N] [--style lean|classic|rainbow] | config init|path|set KEY VALUE | --version")
+		case "--help", "-h", "help":
+			fmt.Println(usageLine)
 			return
 		case "--version", "-v":
 			fmt.Println("mehshell", Version)
@@ -59,6 +61,13 @@ func main() {
 				os.Exit(1)
 			}
 			return
+		}
+		// The prompt hook always passes the exit status first; anything that
+		// is not a whole number is a mistyped command, not prompt arguments.
+		if _, err := strconv.Atoi(os.Args[1]); err != nil {
+			fmt.Fprintf(os.Stderr, "mehshell: unknown command %q\n", os.Args[1])
+			fmt.Fprintln(os.Stderr, usageLine)
+			os.Exit(2)
 		}
 	}
 
