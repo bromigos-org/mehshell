@@ -432,7 +432,7 @@ def run_job(m: Manifest, name, assets, dry, keep):
     prefix = ["nice", "-n", "19", "ionice", "-c3"]
     lock = os.environ.get("MEDIA_HEAVY_LOCK")
     if job.get("heavy") and lock:
-        prefix = ["flock", lock, *prefix]
+        prefix = ["flock", "-o", lock, *prefix]   # -o: the lock is not handed to the job's children
     print(f"media: {name}: {cmd}" + (f"  (heavy, lock {lock})" if job.get("heavy") and lock else ""), flush=True)
     if dry:
         return work, True
