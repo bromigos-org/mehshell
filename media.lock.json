@@ -1,0 +1,12 @@
+{
+ "prompt-styles": {
+  "by": "locked by hand",
+  "commit": "e63ab477d7936bfd2bde351a54271962d9fc2dcd",
+  "files": 8,
+  "made": "2026-11-30T00:53:22-08:00",
+  "outs": {
+   "docs/screenshots/prompt_styles_screenshot.png": "3e95df22fa0f6c905b454f26c4c3f2f507333de8"
+  },
+  "sources": "b46d3a444f3692e927dd2062682ddbcf5c9381564fd7e7a781c05cb3d0378ac9"
+ }
+}
