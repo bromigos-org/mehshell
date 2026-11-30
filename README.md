@@ -232,7 +232,7 @@ mehshell is intentionally minimal. p10k is a full-featured theme engine. Pick th
 
 ## 📋 Requirements
 
-- Go 1.22+ (build only)
+- Go 1.26+ (build only)
 - A Nerd Font for optional desktop-terminal icons; text consoles use text labels
 - zsh
 
