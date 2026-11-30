@@ -23,7 +23,7 @@ mehshell/
 ├── commands.go          # preview and config set
 ├── doctor.go            # doctor, bounded config reads
 ├── *_test.go            # go test -race ./... (hook tests need zsh)
-├── go.mod               # Go 1.22, zero dependencies
+├── go.mod               # Go 1.26, zero dependencies
 ├── config.example       # Reference config with all options documented
 ├── .goreleaser.yml      # Cross-platform release builds + Homebrew tap
 ├── .github/workflows/
