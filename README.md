@@ -127,7 +127,10 @@ console and desktop prompts have separate caches. You do not need to change your
 | `mehshell config path` | Print the config file path. |
 | `mehshell config set KEY VALUE` | Change one setting in place, keeping comments and symlinks. Accepted keys: `style` (`lean`, `classic`, `rainbow`), `brand` (`auto`, `bromigos`, `os`, `none`), and the booleans `icons`, `instant_prompt`, `transient_prompt`, `vi_mode` and every segment name listed under Configuration below (`true`, `false`, `yes`, `no`, `1`, `0`). Theme colours (`color_<N>`) are not accepted here; edit the file for those. |
 | `mehshell --version`, `-v` | Print the version. |
-| `mehshell --help`, `-h` | Print a one-line usage summary. |
+| `mehshell --help`, `-h`, `help` | Print a one-line usage summary and exit with status 0. `mehshell help` behaves the same as `mehshell --help`. |
+
+An unknown subcommand (for example `mehshell bogus`) prints `mehshell: unknown command "bogus"` and the usage
+summary on stderr, prints nothing on stdout, and exits with status 2.
 
 On bromigOS, `bromigos shell doctor`, `preview` and `configure` wrap these commands;
 see [A prompt for bromigOS](docs/bromigos-integration.md).
