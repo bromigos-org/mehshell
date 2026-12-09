@@ -11,7 +11,7 @@ import (
 
 var Version = "dev"
 
-const usageLine = "mehshell: init zsh | doctor [--json] [--timings] | preview [--width N] [--style lean|classic|rainbow] | config init|path|set KEY VALUE | --version"
+const usageLine = "mehshell: init zsh | doctor [--json] [--timings] | preview [--width N] [--style lean|classic|rainbow] [--plain] [--exit-code N] | config init|path|set KEY VALUE | --version, -v"
 
 func main() {
 	if len(os.Args) > 1 {
