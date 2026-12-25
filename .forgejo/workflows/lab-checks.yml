@@ -1,0 +1,60 @@
+name: Lab checks
+
+# What a change must pass on our own Git server (Forgejo) before it lands: the Go checks and the media list.
+# Forgejo reads this folder and none of .github/workflows; GitHub never reads this one.
+# The macOS build and the releases stay at GitHub.
+#
+# candidate/** is the commit that would land, and its run decides. A landing waits for the job
+# by name, and a skipped job doesn't count: never rename it, give it an `if:`, or use `paths:`.
+# No secret and no write.
+on:
+  push:
+    branches: ["agent/**", "builder/**", "candidate/**"]
+
+concurrency:
+  group: lab-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Go checks and media list
+    runs-on: lab-any
+    container:
+      image: golang:1.27-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+    env:
+      GOMAXPROCS: 4 # a job sees every core of its machine and doesn't have them
+    timeout-minutes: 20
+    steps:
+      # No action, so nothing of this comes from GitHub. The token is used for this fetch and kept nowhere.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          MAIN: ${{ github.event.repository.default_branch }}
+        run: |
+          set -eu
+          umask 022
+          git config --global --add safe.directory "$PWD"
+          git init -q .
+          auth="Authorization: Basic $(printf 'forge:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraHeader=$auth" fetch -q --no-tags "$FORGE_INTERNAL_URL/$REPO.git" "$REF" "+refs/heads/$MAIN:refs/remotes/origin/$MAIN"
+          git checkout -q --detach "$SHA" || { echo "::error::$SHA is not on $REF any more: this run tested nothing"; exit 1; }
+          git log -1 --format="%H $REF %s"
+          echo "BASE=$(git merge-base "origin/$MAIN" HEAD)" >> "$GITHUB_ENV"
+      - name: zsh for the prompt-hook tests, Python for the media list
+        run: |
+          sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources
+          apt-get -qq update && apt-get -qq install -y --no-install-recommends zsh python3 >/dev/null
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test -race ./...
+      - name: Media list is whole
+        run: |
+          python3 -m unittest discover -s tools/media -p 'test_*.py'
+          python3 tools/media/media.py check
+          python3 tools/media/media.py status
+      - name: What it used
+        if: always()
+        run: grep -s . /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.events || true
