@@ -52,3 +52,11 @@ Each upgrade may land on its own; each must meet all of these first:
    green: `ci.yml` (build, vet and tests) and all of `media.yml` (its tests,
    `media.py check` and `media.py status`), with no test skipped or loosened to
    get there.
+
+## 2026-12-30: a change lands on our own Git server
+
+`master` lives on our own Git server (Forgejo) since December 30, 2026. A change
+lands there once the checks of
+[`lab-checks.yml`](../.forgejo/workflows/lab-checks.yml) (build, vet, the tests
+and the media list) have passed on the very commit that lands. GitHub has a copy
+of `master`; releases are still made there, from that copy.
